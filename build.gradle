@@ -138,6 +138,13 @@ shadowJar {
 }
 
 if (withTR) {
+  // monticore-grammar does not provide TR grammars for de.monticore.temporal.*
+  // (excluded there in extractTRGrammars), so no TR grammar can be generated
+  // for grammars extending them
+  extractTRGrammars {
+    exclude(["**/de/monticore/tr/TimeTriggeredStatechartsTR.mc4"])
+  }
+
   // all in one (umlp) tf-tool-jar
   tasks.register('uMLSCTransGenerator', ShadowJar) {
     onlyIf { withTR }
