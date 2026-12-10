@@ -12,7 +12,7 @@ import de.monticore.temporal.timetriggerconditions._ast.ASTCronName;
 import de.monticore.temporal.timetriggerconditions._ast.ASTCronRange;
 import de.monticore.temporal.timetriggerconditions._ast.ASTCronValue;
 import de.monticore.temporal.timetriggerconditions._ast.ASTCronWildcard;
-import de.monticore.temporal.timetriggerconditions._cocos.CronExpressionIsValid;
+import de.monticore.temporal.timetriggerconditions._cocos.CronScheduleIsValid;
 import de.monticore.temporal.timetriggerconditions._cocos.TimeTriggerConditionsCoCoChecker;
 
 import java.util.ArrayList;
@@ -33,7 +33,7 @@ public class CronStatechartIntegrationTest extends AbstractTest {
     List<ASTCronCondition> conditions = findCronConditions(statechart);
     
     assertEquals(1, conditions.size());
-    var expression = conditions.get(0).getExpression();
+    var expression = conditions.get(0).getSchedule();
     ASTCronValue minute = assertInstanceOf(ASTCronValue.class, expression.getMinute().getElements(
         0));
     ASTCronRange dayOfWeek = assertInstanceOf(ASTCronRange.class, expression.getDayOfWeek()
@@ -44,7 +44,7 @@ public class CronStatechartIntegrationTest extends AbstractTest {
     assertEquals("FRI", assertInstanceOf(ASTCronName.class, dayOfWeek.getEnd()).getValue());
     
     TimeTriggerConditionsCoCoChecker checker = new TimeTriggerConditionsCoCoChecker();
-    checker.addCoCo(new CronExpressionIsValid());
+    checker.addCoCo(new CronScheduleIsValid());
     checker.checkAll(conditions.get(0));
     
     assertTrue(Log.getFindings().isEmpty());

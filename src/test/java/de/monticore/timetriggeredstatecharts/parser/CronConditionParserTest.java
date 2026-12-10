@@ -41,7 +41,7 @@ public class CronConditionParserTest extends AbstractTest {
   public void testCronExpressionHasStructuredFields() {
     ASTSCArtifact statechart = parseStringModel(statechartWith(
         "cron [*/15 3 * JAN-MAR MON-FRI/2]"));
-    var expression = findCronConditions(statechart).get(0).getExpression();
+    var expression = findCronConditions(statechart).get(0).getSchedule();
     
     ASTCronValue minute = assertInstanceOf(ASTCronValue.class, expression.getMinute().getElements(
         0));

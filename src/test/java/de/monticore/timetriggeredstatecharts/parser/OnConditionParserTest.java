@@ -48,7 +48,7 @@ public class OnConditionParserTest extends AbstractTest {
       ASTISODateTime value = findConditions(statechart).getFirst().getIsoDateTime();
       
       assertEquals(expectedMinutes / 60, value.getTime().getTimeShiftHour(), dateTime);
-      assertEquals(Math.abs(expectedMinutes) % 60, value.getTime().getTimeShiftMinute(), dateTime);
+      assertEquals(expectedMinutes % 60, value.getTime().getTimeShiftMinute(), dateTime);
       assertEquals(expectedMinutes * 60, value.getTime().getLong(
           java.time.temporal.ChronoField.OFFSET_SECONDS), dateTime);
       assertEquals(expectedMinutes * 60, toOffsetDateTime(value).getOffset().getTotalSeconds(),

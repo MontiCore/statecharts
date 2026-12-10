@@ -3,12 +3,12 @@ package de.monticore.temporal.timetriggerconditions.cocos;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import de.monticore.temporal.timetriggerconditions._cocos.CronExpressionIsValid;
+import de.monticore.temporal.timetriggerconditions._cocos.CronScheduleIsValid;
 import de.monticore.temporal.timetriggerconditions._cocos.TimeTriggerConditionsCoCoChecker;
 
 import java.io.IOException;
 
-public class CronExpressionIsValidTest extends AbstractTimerConditionCoCoTest {
+public class CronScheduleIsValidTest extends AbstractTimerConditionCoCoTest {
   
   @ParameterizedTest(name = "supported Cron expression: {0}")
   @ValueSource(strings = { "* * * * *", "0 12 * * *", "0  12 * * *", "0 0 1 1 0", "59 23 31 12 6",
@@ -27,14 +27,14 @@ public class CronExpressionIsValidTest extends AbstractTimerConditionCoCoTest {
       "0 12 * MON *", "0 12 * * JAN", "0 12 * FOO *", "0 12 * * *-5",
       "999999999999999999999999999 12 * * *" })
   public void testOutOfRangeValuesAreInvalid(String expression) throws IOException {
-    checkInvalid(cron(expression), CronExpressionIsValid.INVALID_FIELD_VALUE);
+    checkInvalid(cron(expression), CronScheduleIsValid.INVALID_FIELD_VALUE);
   }
   
   @ParameterizedTest(name = "invalid Cron step: {0}")
   @ValueSource(strings = { "*/0 * * * *", "0-23/0 * * * *", "0 0 * JAN/0 *", "0 0 * * MON-FRI/0",
       "*/999999999999999999999999999 * * * *" })
   public void testZeroAndOverflowingStepsAreInvalid(String expression) throws IOException {
-    checkInvalid(cron(expression), CronExpressionIsValid.INVALID_STEP);
+    checkInvalid(cron(expression), CronScheduleIsValid.INVALID_STEP);
   }
   
   @ParameterizedTest(name = "calendar-impossible Cron expression: {0}")
@@ -42,7 +42,7 @@ public class CronExpressionIsValidTest extends AbstractTimerConditionCoCoTest {
       "0 0 31 2 */2", "0 0 31 2 *,MON" })
   public void testCalendarImpossibleExpressionsProduceWarning(String expression)
       throws IOException {
-    checkWarning(cron(expression), CronExpressionIsValid.IMPOSSIBLE_DATE);
+    checkWarning(cron(expression), CronScheduleIsValid.IMPOSSIBLE_DATE);
   }
   
   @ParameterizedTest(name = "calendar-possible Cron expression: {0}")
@@ -60,7 +60,7 @@ public class CronExpressionIsValidTest extends AbstractTimerConditionCoCoTest {
   @Override
   protected TimeTriggerConditionsCoCoChecker checker() {
     TimeTriggerConditionsCoCoChecker checker = new TimeTriggerConditionsCoCoChecker();
-    checker.addCoCo(new CronExpressionIsValid());
+    checker.addCoCo(new CronScheduleIsValid());
     return checker;
   }
   

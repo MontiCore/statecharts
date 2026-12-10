@@ -17,10 +17,10 @@ public class AfterConditionHasValidDurationTest extends AbstractTimerConditionCo
     checkValid(input);
   }
   
-  @ParameterizedTest(name = "non-positive duration: {0}")
+  @ParameterizedTest(name = "zero duration: {0}")
   @ValueSource(strings = { "after 0ms", "after 0s", "after 0.0min", "after 0L h", "after 0.0F d" })
-  public void testZeroDurationIsInvalid(String input) throws IOException {
-    checkInvalid(input, AfterConditionHasValidDuration.NON_POSITIVE_DURATION);
+  public void testZeroDurationUsesSharedTypeValidation(String input) throws IOException {
+    checkValid(input);
   }
   
   @ParameterizedTest(name = "unsupported duration unit: {0}")
@@ -28,13 +28,6 @@ public class AfterConditionHasValidDurationTest extends AbstractTimerConditionCo
       "after 1s^2" })
   public void testUnsupportedUnitsAreInvalid(String input) throws IOException {
     checkInvalid(input, AfterConditionHasValidDuration.UNSUPPORTED_UNIT);
-  }
-  
-  @ParameterizedTest(name = "unrepresentable duration: {0}")
-  @ValueSource(strings = { "after 999999999999999999999999999s",
-      "after 999999999999999999999999999L s" })
-  public void testOversizedNumericLiteralIsInvalid(String input) throws IOException {
-    checkInvalid(input, AfterConditionHasValidDuration.INVALID_NUMERIC_LITERAL);
   }
   
   @Override

@@ -2,6 +2,8 @@
 package de.monticore.timetriggeredstatecharts.lang;
 
 import de.monticore.scbasis._ast.ASTSCArtifact;
+import de.monticore.symbols.basicsymbols.BasicSymbolsMill;
+import de.monticore.timetriggeredstatecharts.check.TimeTriggeredStatechartsTypeCheck;
 import de.se_rwth.commons.logging.Log;
 import de.se_rwth.commons.logging.LogStub;
 import org.antlr.v4.runtime.RecognitionException;
@@ -32,6 +34,8 @@ public abstract class AbstractTest {
     LogStub.init();
     Log.enableFailQuick(false);
     Log.getFindings().clear();
+    BasicSymbolsMill.initializePrimitives();
+    TimeTriggeredStatechartsTypeCheck.init();
   }
   
   /**

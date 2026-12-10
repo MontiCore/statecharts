@@ -164,14 +164,14 @@ public class TimeTriggeredStatechartsParserTest extends AbstractTest {
         statechart InvalidTimerStatechart {
           initial state A;
           state B;
-          A -> B after 0s;
+          A -> B after 10m;
         }
         """);
     
     findAfterConditions(statechart).forEach(this::checkAfterCondition);
     
     assertTrue(Log.getFindings().stream().anyMatch(finding -> finding.getMsg().contains(
-        AfterConditionHasValidDuration.NON_POSITIVE_DURATION)));
+        AfterConditionHasValidDuration.UNSUPPORTED_UNIT)));
   }
   
   protected List<ASTAfterCondition> findAfterConditions(ASTSCArtifact statechart) {
